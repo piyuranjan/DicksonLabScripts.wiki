@@ -6,6 +6,8 @@ This script is specifically tailored for running by Dickson Lab members but can 
 
 ### Usage:
 
+Put this script in an empty work directory on the scratch filesystem on the Great Lakes and execute with `sbatch`.
+
 **Newbie:** Submit a batch of fastq.gz from 16S Illumina run; recommended only for a small run.
 
 `sbatch mothurGreatLakes.sh`
