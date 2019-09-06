@@ -51,4 +51,4 @@ Once the cluster job finishes, it will prepare the following three files as outp
 
 Source: https://github.com/piyuranjan/DicksonLabScripts/blob/master/mothurGreatLakes.sh
 
-Wiki: 
+Wiki: https://github.com/piyuranjan/DicksonLabScripts/wiki/mothurGreatLakes.sh
