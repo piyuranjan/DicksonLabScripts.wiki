@@ -4,62 +4,104 @@ A shell script with SLURM directives to run mothur 16S microbiome analysis jobs 
 
 This script is specifically tailored for running by Dickson Lab members but can easily be tweaked for alternative uses. This script follows Pat Schloss' Mothur [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) very closely.
 
-### Usage:
+### Usage
 
 Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes and execute with `sbatch`.
-
-`sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" mothurGreatLakes.sh`
+```
+sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" mothurGreatLakes.sh
 
 Options:
---export=ALL,FQDIR="<Path/To/FastQ.gz>" Default: PWD; Path to gzipped fastq files. User override strongly suggested! Folder with raw data (*.fastq.gz) should be kept separate from where mothur analysis is performed.
---export=ALL,PROC=<#processors> Default: 10; Processors to run mothur with. This is set by Slurm statements by default and is preferred setting that way.
+--export=ALL,<key1>=<value1>,<key2>=<value2>,...
+    FQDIR="<Path/To/FastQ.gz>"    Default: PWD; Path to gzipped fastq files.
+                                  User override strongly suggested!
+                                  Folder with raw data (*.fastq.gz) should be kept
+                                  separate from where mothur analysis is performed.
+    MOTHUROUTPREFIX=<Prefix>      Default: SLURM_JOB_NAME; Prefix for all mothur
+                                  generated files. Modification of --job-name is
+                                  preferred.
+    PROC=<#processors>            Default: 10; Processors to run mothur with.
+                                  This is set by Slurm statements by default and
+                                  is preferred setting that way.
+    SILVAPATH=<Path/To/SilvaDB>   Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/SilvaV132/silva.nr_v132.regionV4.align
+                                  Path to Silva alignment.
+    RDPREFPATH=<Path/To/RDP/Ref>  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.fasta
+                                  Path to RDP fasta alignment.
+    RDPTAXPATH=<Path/To/RDP/Tax>  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.tax
+                                  Path to RDP taxonomy file.
+--job-name=<jobName>              Default: mothurGL; Slurm directive for job name.
+--cpus-per-task=<#processors>     Default: 10; Slurm directive for number of
+                                  processors for the job.
+Any other Slurm directive can be changed during job submission with sbatch.
+```
 
-All export variables above can be combined in a single statement separated by commas (`,`). For example, --export=ALL,FQDIR="../MiSeq_M02127_2019/",...,...
+### Examples
 
-### Examples:
+##### Newbie
+```
+# Submit a batch of fastq.gz from a 16S Illumina run; recommended only for a small run.
+sbatch mothurGreatLakes.sh
+```
+##### Techie
+```
+# Submit a batch of fastq.gz from a large 16S Illumina run.
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --job-name=ardsLungs mothurGreatLakes.sh
+```
+##### Expert
+```
+# Use a full node (36 cores) for the run.
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 --job-name=ardsLungs mothurGreatLakes.sh
+```
+##### Wizard
+```
+# I can pull the best out of it.
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh
+```
 
-**Newbie:** Submit a batch of fastq.gz from a 16S Illumina run; recommended only for a small run.
+### Input
 
-`sbatch mothurGreatLakes.sh`
+This script is made to process the V3-V4 region of the bacterial 16S sequences from microbial communities, sequenced on an Illumina platform. As such, it will need the FastQ files that come out of the sequencing machine in Gzipped format. Multiple samples should be sequenced paired-ended on an Illumina instrument which will generate a single folder with a forward and a reverse pair file corresponding to each sample in the analysis.
 
-**Techie:** Submit a batch of fastq.gz from a large 16S Illumina run.
-
-`sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --job-name=ardsLungs mothurGreatLakes.sh`
-
-**Expert:** Use a full node (36 cores) for the run.
-
-`sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 --job-name=ardsLungs mothurGreatLakes.sh`
-
-**Wizard:** I can pull the best out of it.
-
-`sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh`
-
-### Input:
-
-The script is pre-configured to pull-in all information that it needs but users can make the following choices or custom overrides if they wish. After these modifications, users are free to override any SLURM/SBATCH directive on the command line while submission.
-
-- `--job-name=<prefix>` Default: mothurGL; This prefix will be the name of the Great Lakes job and the prefix of the output files. User override strongly suggested.
-- `--export=ALL,FQDIR=<Path/To/Gzipped/Fastq>` Default: PWD; Path to gzipped fastq files. User override strongly suggested. Folder for fastq.gz should not be where you run mothur.
-- `--export=ALL,PROC=<#Processors>` Default: 10; Processor threads to run the job with. Change this parameter if desired. Please be sure to pair it with the SLURM override for processors `--cpus-per-task=<#Processors>`.
-- `--cpus-per-task=<#Processors>` Default: 10; Processors for SLURM to allocate to the job. Please be sure to pair it with the `PROC` variable for the mothur command with `--export=ALL,PROC=<#Processors>`.
+The script is pre-configured to pull-in all information that it needs but users can make choices or custom overrides with **export variables** to better support their use case. After these modifications, users are free to override any SLURM/SBATCH directive on the command line while submission. If the slurm overrides become a regular addition, I would recommend looking inside the script and making changes once in for all.
 
 ### Output:
 
-Once the cluster job finishes, it will prepare the following three files as output along with all the intermediate and original files generated by the mothur program during execution in the WorkDirectory (PWD).
+Once the cluster job finishes, it will prepare the following three files as output along with all the intermediate and original files generated by the mothur program during execution in the Working Directory (PWD, or where the script sits).
 - `<prefix>.shared`
 - `<prefix>.cons.taxonomy`
 - `<prefix>.rep.fasta`
 
-### Dependencies: 
+### Dependencies:
 - Mothur package
 - Silva dataset
 - RDP dataset
 
-**Mothur installation**: This script assumes the latest version of mothur is installed via the conda package manager in the environment envMothur. If you are not following the same technique, please adjust the mothur installation accordingly. This script requires that the mothur command is available in environment PATH on execution.
+##### Mothur installation
 
-**Silva database**: The location for the most up to date silva database for the Dickson lab is in the Turbo drive at `/nfs/turbo/umms-rodickso/Databases/MothurDB/SilvaV132`.
+This script assumes the latest version of the Mothur package is installed via the conda package manager in the environment envMothur. If you are not following the same technique, please adjust the mothur executable identification in the script accordingly. This script requires that the mothur command is available in environment PATH on execution. Any alternative to the mothur installation will be picked up by the script as long as the mothur command is available in the environment at the job submission.
 
-**RDP database**: The location for the most up to date RDP database for the Dickson lab is in the Turbo Drive at `/nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16`.
+If you are looking to follow the conda technique, please install and setup conda/bioconda according to this [link](https://bioconda.github.io/user/install.html). Once you have the conda setup, please follow these commands:
+```
+conda update -n base conda
+conda create -n envMothur mothur
+conda activate envMothur
+which mothur
+mothur -v
+```
+Depending on your installation options, you will see a "base" environment activating first which remains active constantly. After creating and activating the new environment, you will see "envMothur" as your active environment. In this environment, `mothur -v` command should work.
+
+##### Silva database
+
+The location for the most up to date silva database for the Dickson lab is in the Turbo drive at `/nfs/turbo/umms-rodickso/Databases/MothurDB/SilvaV132`.
+
+If you are using it outside of the Dickson Lab, you will need to follow Pat Schloss' [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) to get the latest version of the mothur formatted Silva database.
+
+##### RDP database
+
+The location for the most up to date RDP database for the Dickson lab is in the Turbo Drive at `/nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16`.
+
+If you are using it outside of the Dickson Lab, you will need to follow Pat Schloss' [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) to get the latest version of the mothur formatted RDP database files.
+
+---
 
 Source: https://github.com/piyuranjan/DicksonLabScripts/blob/master/mothurGreatLakes.sh
 
