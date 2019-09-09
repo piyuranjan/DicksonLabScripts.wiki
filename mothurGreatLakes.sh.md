@@ -1,6 +1,6 @@
 ## mothurGreatLakes.sh
 
-A shell script with SLURM directives to run mothur microbial analysis jobs on the UM ARC-TS Great Lakes cluster with minimal user intervention.
+A shell script with SLURM directives to run mothur 16S microbiome analysis jobs on the UM ARC-TS Great Lakes cluster with minimal user intervention.
 
 This script is specifically tailored for running by Dickson Lab members but can easily be tweaked for alternative uses. This script follows Pat Schloss' Mothur [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) very closely.
 
@@ -8,7 +8,17 @@ This script is specifically tailored for running by Dickson Lab members but can 
 
 Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes and execute with `sbatch`.
 
-**Newbie:** Submit a batch of fastq.gz from 16S Illumina run; recommended only for a small run.
+`sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" mothurGreatLakes.sh`
+
+Options:
+--export=ALL,FQDIR="<Path/To/FastQ.gz>" Default: PWD; Path to gzipped fastq files. User override strongly suggested! Folder with raw data (*.fastq.gz) should be kept separate from where mothur analysis is performed.
+--export=ALL,PROC=<#processors> Default: 10; Processors to run mothur with. This is set by Slurm statements by default and is preferred setting that way.
+
+All export variables above can be combined in a single statement separated by commas (`,`). For example, --export=ALL,FQDIR="../MiSeq_M02127_2019/",...,...
+
+### Examples:
+
+**Newbie:** Submit a batch of fastq.gz from a 16S Illumina run; recommended only for a small run.
 
 `sbatch mothurGreatLakes.sh`
 
@@ -18,11 +28,11 @@ Make a copy of this script in an empty work directory on the scratch filesystem 
 
 **Expert:** Use a full node (36 cores) for the run.
 
-`sbatch --export=ALL,PROC=36,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 --job-name=ardsLungs mothurGreatLakes.sh`
+`sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 --job-name=ardsLungs mothurGreatLakes.sh`
 
 **Wizard:** I can pull the best out of it.
 
-`sbatch --export=ALL,PROC=36,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh`
+`sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh`
 
 ### Input:
 
