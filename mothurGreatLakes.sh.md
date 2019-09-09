@@ -2,7 +2,7 @@
 
 A shell script with SLURM directives to run mothur 16S microbiome analysis jobs on the UM ARC-TS Great Lakes cluster with minimal user intervention.
 
-This script is specifically tailored for running by Dickson Lab members but can easily be tweaked for alternative uses. This script follows Pat Schloss' Mothur [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) very closely.
+This script is specifically tailored for running by members of the Dickson Lab but can easily be tweaked for alternative uses. This script follows Pat Schloss' Mothur [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) very closely.
 
 ### Usage
 
