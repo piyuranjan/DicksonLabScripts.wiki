@@ -8,6 +8,9 @@ This script is specifically tailored for running by members of the Dickson Lab b
 
 Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes and execute with `sbatch`.
 ```
+which mothurGreatLakes.sh #If the script is available on your system PATH
+cp <Path/To/>mothurGreatLakes.sh .
+
 sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" mothurGreatLakes.sh
 
 Options:
