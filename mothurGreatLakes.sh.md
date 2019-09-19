@@ -14,29 +14,32 @@ This script is specifically tailored for running by members of the Dickson Lab b
 3. Execute with `sbatch`.
 
 ```
-sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" --job-name=<NameForYourMothurRun> mothurGreatLakes.sh
+sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" \
+       --job-name=<NameForYourMothurRun> mothurGreatLakes.sh
 
 Options:
 --export=ALL,<key1>=<value1>,<key2>=<value2>,...
-    FQDIR="<Path/To/FastQ.gz>"    Default: PWD; Path to gzipped fastq files.
+    FQDIR="<Path/To/FastQ.gz>"    Path to gzipped fastq files. Default: PWD
                                   User override strongly suggested!
                                   Folder with raw data (*.fastq.gz) should be kept
                                   separate from where mothur analysis is performed.
-    MOTHUROUTPREFIX=<Prefix>      Default: SLURM_JOB_NAME; Prefix for all mothur
-                                  generated files. Modification of --job-name is
-                                  preferred.
-    PROC=<#processors>            Default: 10; Processors to run mothur with.
+    MOTHUROUTPREFIX=<Prefix>      Prefix for all mothur generated files.
+                                  Default: $SLURM_JOB_NAME
+                                  Modification of --job-name is preferred.
+    PROC=<#processors>            Processors to run mothur with. Default: 10
                                   This is set by Slurm statements by default and
                                   is preferred setting that way.
-    SILVAPATH=<Path/To/SilvaDB>   Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/SilvaV132/silva.nr_v132.regionV4.align
-                                  Path to Silva alignment.
-    RDPREFPATH=<Path/To/RDP/Ref>  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.fasta
-                                  Path to RDP fasta alignment.
-    RDPTAXPATH=<Path/To/RDP/Tax>  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.tax
-                                  Path to RDP taxonomy file.
---job-name=<jobName>              Default: mothurGL; Slurm directive for job name. User override strongly suggested!
---cpus-per-task=<#processors>     Default: 10; Slurm directive for number of
-                                  processors for the job.
+    SILVAPATH=<Path/To/SilvaDB>   Path to Silva alignment.
+                                  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/SilvaV132/silva.nr_v132.regionV4.align
+    RDPREFPATH=<Path/To/RDP/Ref>  Path to RDP fasta alignment.
+                                  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.fasta
+    RDPTAXPATH=<Path/To/RDP/Tax>  Path to RDP taxonomy file.
+                                  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.tax
+--job-name=<jobName>              Slurm directive for job name. Default: mothurGL
+                                  User override strongly suggested!
+--cpus-per-task=<#processors>     Slurm directive for number of processors for
+                                  the job. Default: 10
+
 Any other Slurm directive can be changed during job submission with sbatch.
 ```
 
