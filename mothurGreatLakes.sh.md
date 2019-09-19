@@ -53,8 +53,8 @@ sbatch mothurGreatLakes.sh
 ##### Techie
 ```
 # Submit a batch of fastq.gz from a large 16S Illumina run.
-sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" \
-       --job-name=ardsLungs mothurGreatLakes.sh
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --job-name=ardsLungs \
+       mothurGreatLakes.sh
 ```
 ##### Expert
 ```
