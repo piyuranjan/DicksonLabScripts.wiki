@@ -6,12 +6,15 @@ This script is specifically tailored for running by members of the Dickson Lab b
 
 ### Usage
 
-Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes and execute with `sbatch`.
-```
-which mothurGreatLakes.sh #If the script is available on your system PATH
-cp <Path/To/>mothurGreatLakes.sh .
+**Setup steps (suggestions):**
+1. Copy your folder with fastq.gz files on the scratch filesystem on the Great Lakes cluster using either `scp` or the Globus service.
+2. Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes.
+   - `which mothurGreatLakes.sh | xargs cp -t .` If you have this script or repository in your system PATH or
+   - `cp <Path/To/>mothurGreatLakes.sh .` otherwise.
+3. Execute with `sbatch`.
 
-sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" mothurGreatLakes.sh
+```
+sbatch --export=ALL,FQDIR="<Path/To/FastQ.gz>" --job-name=<NameForYourMothurRun> mothurGreatLakes.sh
 
 Options:
 --export=ALL,<key1>=<value1>,<key2>=<value2>,...
@@ -31,7 +34,7 @@ Options:
                                   Path to RDP fasta alignment.
     RDPTAXPATH=<Path/To/RDP/Tax>  Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.tax
                                   Path to RDP taxonomy file.
---job-name=<jobName>              Default: mothurGL; Slurm directive for job name.
+--job-name=<jobName>              Default: mothurGL; Slurm directive for job name. User override strongly suggested!
 --cpus-per-task=<#processors>     Default: 10; Slurm directive for number of
                                   processors for the job.
 Any other Slurm directive can be changed during job submission with sbatch.
@@ -84,9 +87,9 @@ Users can choose to save just these four files. The `<prefix>.log` file is a dir
 
 ##### Mothur installation
 
-This script assumes the latest version of the Mothur package is installed via the conda package manager in the environment envMothur. If you are not following the same technique, please adjust the mothur executable identification in the script accordingly. This script requires that the mothur command is available in environment PATH on execution. Any alternative to the mothur installation will be picked up by the script as long as the mothur command is available in the environment at the job submission.
+This script assumes the latest version of the Mothur package is installed via the conda package manager in the environment `envMothur`. If you are not following the same technique, please adjust the mothur executable identification in the script accordingly or have mothur available to system PATH before submission of the job with `sbatch`. This script requires that the mothur command is available in environment PATH on execution. Any alternative to the mothur installation will be picked up by the script as long as the mothur command is available in the environment at the job submission.
 
-If you are looking to follow the conda technique, please install and setup conda/bioconda according to this [link](https://bioconda.github.io/user/install.html). Once you have the conda setup, please follow these commands:
+If you are looking to follow the conda technique, please install and setup conda/bioconda according to this [link](https://bioconda.github.io/user/install.html). Once you have the conda setup, please follow these commands to make sure you have the mothur package working:
 ```
 conda update -n base conda
 conda create -n envMothur mothur
@@ -94,7 +97,7 @@ conda activate envMothur
 which mothur
 mothur -v
 ```
-Depending on your installation options, you will see a "base" environment activating first which remains active constantly. After creating and activating the new environment, you will see "envMothur" as your active environment. In this environment, `mothur -v` command should work.
+Depending on your installation options, you will see a `(base)` environment activating first, which remains active constantly. After creating and activating the new environment, you will see `(envMothur)` as your active environment. In this environment, `mothur -v` command should work.
 
 ##### Silva database
 
