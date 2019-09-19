@@ -53,17 +53,20 @@ sbatch mothurGreatLakes.sh
 ##### Techie
 ```
 # Submit a batch of fastq.gz from a large 16S Illumina run.
-sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --job-name=ardsLungs mothurGreatLakes.sh
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" \
+       --job-name=ardsLungs mothurGreatLakes.sh
 ```
 ##### Expert
 ```
 # Use a full node (36 cores) for the run.
-sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 --job-name=ardsLungs mothurGreatLakes.sh
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" --cpus-per-task=36 \
+       --job-name=ardsLungs mothurGreatLakes.sh
 ```
 ##### Wizard
 ```
 # I can pull the best out of it.
-sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh
+sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -c 18 -J ardsLungs --mem 20G \
+       -a ghuff -p largemem -t 6:00:00 mothurGreatLakes.sh
 ```
 
 ### Input
