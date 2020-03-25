@@ -9,8 +9,9 @@ This script is specifically tailored for running by members of the Dickson Lab b
 **Setup steps (suggestions):**
 1. Copy your folder with fastq.gz files on the scratch filesystem on the Great Lakes cluster using either `scp` or the Globus service.
 2. Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes.
-   - `which mothurGreatLakes.sh | xargs cp -t .` If you have this script or repository in your system PATH or
-   - `cp <Path/To/>mothurGreatLakes.sh .` otherwise.
+   - `which mothurGreatLakes.sh | xargs cp -t .` if you have this script or repository in your system PATH or
+   - `cp <Path/To/>mothurGreatLakes.sh .` if you have a local copy of this script or
+   - `wget https://github.com/piyuranjan/DicksonLabScripts/blob/master/mothurGreatLakes.sh` if you want to download this script directly from source.
 3. Execute with `sbatch`.
 
 ```
