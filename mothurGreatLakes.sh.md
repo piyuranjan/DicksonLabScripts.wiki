@@ -11,7 +11,7 @@ This script is specifically tailored for running by members of the Dickson Lab b
 2. Make a copy of this script in an empty work directory on the scratch filesystem on the Great Lakes.
    - `which mothurGreatLakes.sh | xargs cp -t .` if you have this script or repository in your system PATH or
    - `cp <Path/To/>mothurGreatLakes.sh .` if you have a local copy of this script or
-   - `wget https://github.com/piyuranjan/DicksonLabScripts/blob/master/mothurGreatLakes.sh` if you want to download this script directly from source.
+   - `wget https://raw.githubusercontent.com/piyuranjan/DicksonLabScripts/master/mothurGreatLakes.sh` if you want to download this script directly from source.
 3. Execute with `sbatch`.
 
 ```
