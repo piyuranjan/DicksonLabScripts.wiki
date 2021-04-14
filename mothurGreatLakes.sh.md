@@ -37,7 +37,7 @@ Options:
     RDPTAXPATH=<Path/To/RDP/Tax>  Path to RDP taxonomy file.
                                   Default: /nfs/turbo/umms-rodickso/Databases/MothurDB/RDP16/trainset16_022016.rdp.tax
 --job-name=<jobName>              Slurm directive for job name. Default: mothurGL
-                                  User override strongly suggested!
+                                  User override strongly suggested! Only use alphanumeric and underscores (don't use hyphens).
 --cpus-per-task=<#processors>     Slurm directive for number of processors for
                                   the job. Default: 10
 
