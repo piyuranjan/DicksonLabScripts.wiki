@@ -1,9 +1,6 @@
-# mothurGreatLakes.sh
-
 A shell script with SLURM directives to run Mothur 16S microbiome analysis jobs on the UM ARC Great Lakes (GL) cluster with minimal user intervention.
 
 This script is specifically tailored for running by members of the Dickson Lab but can easily be tweaked for alternative uses. This script follows Pat Schloss' Mothur [MiSeq_SOP](https://www.mothur.org/wiki/MiSeq_SOP) very closely.
-
 
 
 ## Setup
@@ -20,13 +17,10 @@ Following steps are general suggestions and recommendations for setting up to ru
 
 3. Pull this script from the GitHub repository and execute with `sbatch`. This can be done with the following commands.
 
-   
-
 ```
 $ wget https://raw.githubusercontent.com/piyuranjan/DicksonLabScripts/main/mothurGreatLakes.sh
 $ sbatch --export=ALL,FQDIR="<Relative/Path/To/Fastq/>" -J <nameForMothurJob> mothurGreatLakes.sh
 ```
-
 
 
 ## Usage
@@ -63,6 +57,7 @@ Options:
 Any other Slurm directive can be changed during job submission with sbatch.
 ```
 
+
 ## Examples
 
 ### Newbie
@@ -95,11 +90,13 @@ sbatch --export=ALL,FQDIR="../MiSeq_M02127_2019/" -J ardsLungs -c 18 --mem 20G \
        -a rodickso99 -p largemem -t 6:00:00 mothurGreatLakes.sh
 ```
 
+
 ## Input
 
 This script is made to process the V3-V4 region of the bacterial 16S sequences from microbial communities, sequenced on an Illumina platform. As such, it will need the FastQ files that come out of the sequencing machine in Gzipped format. Multiple samples should be sequenced paired-ended on an Illumina instrument which will generate a single folder with a forward and a reverse pair file corresponding to each sample in the analysis.
 
 The script is pre-configured to pull-in all information that it needs but users can make choices or custom overrides with **export variables** to better support their use case. After these modifications, users are free to override any SLURM/SBATCH directive on the command line while submission. If the SLURM overrides become a regular addition, I would recommend looking inside the script and making changes once in for all.
+
 
 ## Output
 
@@ -111,6 +108,7 @@ Once the cluster job finishes, it will prepare the following four files as outpu
 - `<prefix>.log`
 
 Users can choose to save just these four files. The `<prefix>.log` file is a direct copy of the mothur log with finishing log information. This log will demonstrate the exact steps that were taken during the analysis.
+
 
 ## Dependencies
 
