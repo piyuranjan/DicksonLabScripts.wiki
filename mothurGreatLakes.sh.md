@@ -120,6 +120,8 @@ Users can choose to save just these four files. The `<prefix>.log` file is a dir
 
 This script assumes the latest version of the Mothur package is installed via the `conda` package manager in the environment `envMothur`. If you are not following the same technique, please adjust the `mothur` executable identification in the script accordingly or have `mothur` available to system `PATH` before submission of the job with `sbatch`. This script requires that the `mothur` command is available in environment `PATH` on execution. Any alternative to the `mothur` installation will be picked up by the script as long as the `mothur` command is available in the environment at the job submission.
 
+At the time of development of this script, `mothur` version was 1.42.3.
+
 If you are looking to follow the `conda` technique, please install and setup `conda` with the Bioconda repository according to this [link](https://bioconda.github.io/user/install.html). Once you have `conda` setup, please follow these commands to make sure you have the `mothur` package working.
 ```
 $ conda update -n base conda
